@@ -17,13 +17,7 @@ public static class AuthenticationExtensions
         if (string.IsNullOrWhiteSpace(opts.Authority))
             throw new InvalidOperationException("Authentication:Authority is required.");
 
-        IClaimsNormalizer normalizer = opts.Provider switch
-        {
-            "Keycloak" => new KeycloakNormalizer(),
-            "Cognito" => new CognitoNormalizer(),
-            "EntraId" => new EntraIdNormalizer(),
-            _ => throw new InvalidOperationException($"Unknown auth provider '{opts.Provider}'.")
-        };
+        var normalizer = ClaimsNormalizers.For(opts.Provider);
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(o =>
