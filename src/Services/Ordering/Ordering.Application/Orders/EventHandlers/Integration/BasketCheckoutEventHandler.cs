@@ -4,7 +4,7 @@ using Ordering.Application.Orders.Commands.CreateOrder;
 
 namespace Ordering.Application.Orders.EventHandlers.Integration;
 public class BasketCheckoutEventHandler
-    (ISender sender, ILogger<BasketCheckoutEventHandler> logger)
+    (ISender sender, IApplicationDbContext dbContext, ILogger<BasketCheckoutEventHandler> logger)
     : IConsumer<BasketCheckoutEvent>
 {
     public async Task Consume(ConsumeContext<BasketCheckoutEvent> context)
@@ -12,8 +12,24 @@ public class BasketCheckoutEventHandler
         // TODO: Create new order and start order fullfillment process
         logger.LogInformation("Integration Event handled: {IntegrationEvent}", context.Message.GetType().Name);
 
+        await EnsureProductsExist(context.Message.Items, context.CancellationToken);
+
         var command = MapToCreateOrderCommand(context.Message);
-        await sender.Send(command);
+        await sender.Send(command, context.CancellationToken);
+    }
+
+    // OrderItem has a foreign key to Ordering's own Products table, which only has the seeded
+    // products. Add any product Ordering hasn't seen yet, using the name/price Basket got from Catalog
+    private async Task EnsureProductsExist(List<BasketCheckoutItem> items, CancellationToken cancellationToken)
+    {
+        foreach (var item in items.DistinctBy(i => i.ProductId))
+        {
+            var productId = ProductId.Of(item.ProductId);
+            if (await dbContext.Products.FindAsync([productId], cancellationToken) is null)
+                dbContext.Products.Add(Product.Create(productId, item.ProductName, item.UnitPrice));
+        }
+
+        await dbContext.SaveChangesAsync(cancellationToken);
     }
 
     private CreateOrderCommand MapToCreateOrderCommand(BasketCheckoutEvent message)
@@ -32,11 +48,10 @@ public class BasketCheckoutEventHandler
             BillingAddress: addressDto,
             Payment: paymentDto,
             Status: Ordering.Domain.Enums.OrderStatus.Pending,
-            OrderItems:
-            [
-                new OrderItemDto(orderId, new Guid("5334c996-8457-4cf0-815c-ed2b77c4ff61"), 2, 500),
-                new OrderItemDto(orderId, new Guid("c67d6323-e8b1-4bdf-9a75-b0d0d2e7e914"), 1, 400)
-            ]);
+            // The basket's real items, priced by Basket at checkout (discount already applied)
+            OrderItems: message.Items
+                .Select(i => new OrderItemDto(orderId, i.ProductId, i.Quantity, i.Price))
+                .ToList());
 
         return new CreateOrderCommand(orderDto);
     }
