@@ -2,11 +2,12 @@
 
 namespace Basket.API.Dtos
 {
+    // UserName, CustomerId and the real TotalPrice are set server-side (token + BasketPricer)
     public class BasketCheckoutDto
     {
-        public string UserName { get; set; } = default!;
-        public Guid CustomerId { get; set; } = default!;
-        public decimal TotalPrice { get; set; } = default!;
+        // The total the customer saw. If prices changed since then, checkout returns 409
+        // instead of silently charging a different amount
+        public decimal ExpectedTotalPrice { get; set; } = default!;
 
         // Shipping and BillingAddress
         public string FirstName { get; set; } = default!;

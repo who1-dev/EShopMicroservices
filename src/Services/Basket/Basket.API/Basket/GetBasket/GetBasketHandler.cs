@@ -1,16 +1,17 @@
-﻿using Basket.API.Data;
-
-namespace Basket.API.Baskets.GetBasket;
+﻿namespace Basket.API.Baskets.GetBasket;
 
 public record GetBasketQuery(string UserName) : IQuery<GetBasketResult>;
-public record GetBasketResult(ShoppingCart Cart);
-public class GetBasketHandler(IBasketRepository repository)
+public record GetBasketResult(PricedBasket Cart);
+public class GetBasketHandler(IBasketRepository repository, BasketPricer pricer)
     : IQueryHandler<GetBasketQuery, GetBasketResult>
 {
     public async Task<GetBasketResult> Handle(GetBasketQuery query, CancellationToken cancellationToken)
     {
-        var basket = await repository.GetBasket(query.UserName);
+        var basket = await repository.GetBasket(query.UserName, cancellationToken);
 
-        return new GetBasketResult(basket);
+        // Priced live, so the total shown is always today's price
+        var priced = await pricer.Price(basket, cancellationToken);
+
+        return new GetBasketResult(priced);
     }
 }

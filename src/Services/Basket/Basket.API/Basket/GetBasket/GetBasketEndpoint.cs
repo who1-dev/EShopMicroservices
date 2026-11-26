@@ -1,6 +1,6 @@
 ﻿namespace Basket.API.Baskets.GetBasket;
 
-public record GetBasketResponse(ShoppingCart Cart);
+public record GetBasketResponse(PricedBasket Cart);
 
 public class GetBasketEndpoint: ICarterModule
 {
@@ -9,7 +9,8 @@ public class GetBasketEndpoint: ICarterModule
         app.MapGet("/basket", async (ClaimsPrincipal user, ISender sender) =>
         {
             var result = await sender.Send(new GetBasketQuery(user.GetUserId()));
-            var response = result.Adapt<GetBasketResponse>();
+            // Built by hand: Mapster can't compile a map for PricedBasket (positional record + computed totals)
+            var response = new GetBasketResponse(result.Cart);
 
             return Results.Ok(response);
         })

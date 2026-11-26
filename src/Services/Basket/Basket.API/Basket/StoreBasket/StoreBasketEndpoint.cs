@@ -1,6 +1,7 @@
 ﻿namespace Basket.API.Baskets.StoreBasket;
 
-public record StoreBasketRequest(ShoppingCart Cart);
+// The client only says what and how many. There is no Price, ProductName or UserName to bind
+public record StoreBasketRequest(List<StoreBasketItemRequest> Items);
 public record StoreBasketResponse(string UserName);
 
 public class StoreBasketEndpoint : ICarterModule
@@ -9,7 +10,7 @@ public class StoreBasketEndpoint : ICarterModule
     {
         app.MapPost("/basket", async (StoreBasketRequest request, ClaimsPrincipal user, ISender sender) =>
         {
-            var command = new StoreBasketCommand(request.Cart, user.GetUserId());
+            var command = new StoreBasketCommand(request.Items, user.GetUserId());
             var result = await sender.Send(command);
 
             var response = result.Adapt<StoreBasketResponse>();

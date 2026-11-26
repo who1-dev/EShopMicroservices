@@ -89,6 +89,7 @@ services:
       - ConnectionStrings__Database=Server=basketdb;Port=5432;Database=BasketDb;User Id=postgres;Password=${BASKETDB_PASSWORD:?set BASKETDB_PASSWORD in src/.env};Include Error Detail=true
       - ConnectionStrings__Redis=distributedcache:6379
       - GrpcSettings__DiscountUrl=http://discount.grpc:8080
+      - ApiSettings__CatalogUrl=http://catalog.api:8080
       - MessageBroker__Host=amqp://ecommerce-mq:5672
       - MessageBroker__UserName=guest
       - MessageBroker__Password=${RABBITMQ_PASSWORD:?set RABBITMQ_PASSWORD in src/.env}
@@ -100,6 +101,7 @@ services:
       - basketdb
       - distributedcache
       - discount.grpc
+      - catalog.api
       - messagebroker
       - keycloak
     ports:

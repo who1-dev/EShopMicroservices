@@ -11,13 +11,14 @@ service DiscountProtoService {
 	rpc DeleteDiscount (DeleteDiscountRequest) returns (DeleteDiscountResponse);
 }
 
+// Coupons are keyed by Catalog's product id (a Guid as string): names aren't unique and can change
 message GetDiscountRequest {
-	string productName = 1;
+	string productId = 1;
 }
 
 message CouponModel {
 	int32 id = 1;
-	string productName = 2;
+	string productId = 2;
 	string description = 3;
 	int32 amount = 4;
 }
@@ -31,7 +32,7 @@ message UpdateDiscountRequest {
 }
 
 message DeleteDiscountRequest {
-	string productName = 1;
+	string productId = 1;
 }
 
 message DeleteDiscountResponse {

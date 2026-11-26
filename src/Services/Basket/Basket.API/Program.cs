@@ -52,6 +52,17 @@ builder.Services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>(
     return handler;
 });
 
+//Sync calls to Catalog: Basket takes product names and prices from there, never from the client
+builder.Services.AddHttpClient<CatalogClient>(client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["ApiSettings:CatalogUrl"]!);
+})
+// Timeouts, retries on transient errors and a circuit breaker: a slow or flaky Catalog
+// fails fast instead of stalling every basket request. If it stays down, calls still fail
+// (no stale prices), which is what checkout needs
+.AddStandardResilienceHandler();
+builder.Services.AddScoped<BasketPricer>();
+
 //Async Communication Services
 builder.Services.AddMessageBroker(builder.Configuration);
 

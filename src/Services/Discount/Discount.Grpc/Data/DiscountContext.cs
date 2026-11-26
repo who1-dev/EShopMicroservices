@@ -14,9 +14,13 @@ public class DiscountContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // One coupon per product
+        modelBuilder.Entity<Coupon>().HasIndex(c => c.ProductId).IsUnique();
+
+        // Ids match Catalog's seed data (IPhone X, Samsung 10)
         modelBuilder.Entity<Coupon>().HasData(
-            new Coupon { Id = 1, ProductName = "IPhone X", Description = "IPhone Discount", Amount = 150 },
-            new Coupon { Id = 2, ProductName = "Samsung 10", Description = "Samsung Discount", Amount = 100 }
+            new Coupon { Id = 1, ProductId = new Guid("5334c996-8457-4cf0-815c-ed2b77c4ff61"), Description = "IPhone Discount", Amount = 150 },
+            new Coupon { Id = 2, ProductId = new Guid("c67d6323-e8b1-4bdf-9a75-b0d0d2e7e914"), Description = "Samsung Discount", Amount = 100 }
             );
     }
 }
