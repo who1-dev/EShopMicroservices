@@ -155,10 +155,19 @@ services:
       - ASPNETCORE_ENVIRONMENT=Development
       - ASPNETCORE_HTTP_PORTS=8080
       - ASPNETCORE_HTTPS_PORTS=8081
+      - Bff__Provider=Keycloak
+      - Bff__Authority=http://keycloak:8080/realms/eshop
+      - Bff__ClientId=storefront-bff
+      - Bff__Scopes=openid profile
+      - Bff__RequireHttpsMetadata=false
+      - Bff__ClientSecret=${BFF_CLIENT_SECRET:?set BFF_CLIENT_SECRET in src/.env}
+      - ConnectionStrings__Redis=distributedcache:6379
     depends_on:
       - catalog.api
       - basket.api
       - ordering.api
+      - keycloak
+      - distributedcache
     ports:
       - "127.0.0.1:6004:8080"
       - "127.0.0.1:6064:8081"
