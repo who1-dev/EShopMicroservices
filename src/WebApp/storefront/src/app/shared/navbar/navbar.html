@@ -76,4 +76,17 @@
       <span class="navbar__badge">{{ cart.count() > 99 ? '99+' : cart.count() }}</span>
     }
   </a>
+
+  <div class="navbar__account">
+    @if (auth.user(); as user) {
+      <span class="navbar__user" [title]="user.name">{{ user.name }}</span>
+      @if (auth.isAdmin()) {
+        <!-- Display only: admin links go here once Catalog management exists. -->
+        <span class="navbar__role">Admin</span>
+      }
+      <button type="button" class="navbar__auth-button" (click)="auth.logout()">Logout</button>
+    } @else {
+      <button type="button" class="navbar__auth-button" (click)="auth.login()">Login</button>
+    }
+  </div>
 </nav>

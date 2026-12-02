@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 import { CartService } from '../../features/cart/cart.service';
 
 interface NavLink {
@@ -17,6 +18,7 @@ interface NavLink {
 export class Navbar {
   private readonly router = inject(Router);
   protected readonly cart = inject(CartService);
+  protected readonly auth = inject(AuthService);
 
   protected readonly links: NavLink[] = [
     { label: 'Home', path: '/', exact: true },
