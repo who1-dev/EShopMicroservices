@@ -1,7 +1,8 @@
 {
-  "/catalog-service": {
-    "target": "http://localhost:6004",
-    "secure": false,
-    "changeOrigin": true
-  }
+  "/catalog-service":       { "target": "http://localhost:6004", "secure": false, "changeOrigin": false },
+  "/basket-service":        { "target": "http://localhost:6004", "secure": false, "changeOrigin": false },
+  "/ordering-service":      { "target": "http://localhost:6004", "secure": false, "changeOrigin": false },
+  "/bff":                   { "target": "http://localhost:6004", "secure": false, "changeOrigin": false },
+  "/signin-oidc":           { "target": "http://localhost:6004", "secure": false, "changeOrigin": false },
+  "/signout-callback-oidc": { "target": "http://localhost:6004", "secure": false, "changeOrigin": false }
 }
