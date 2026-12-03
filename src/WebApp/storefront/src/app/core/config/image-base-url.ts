@@ -1,5 +1,5 @@
 import { InjectionToken } from '@angular/core';
-import { environment } from '../../../environments/environment';
+import { environment } from '@env/environment';
 
 /**
  * Base URL for product images (local /images, an S3 bucket, Azure Blob container, CDN, ...).

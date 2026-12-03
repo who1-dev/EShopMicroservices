@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { ApiError } from '../../core/http/api-error';
+import { ApiError } from '@core/http/api-error';
 import { BannerType } from './banner';
 
 export interface BannerMessage {

@@ -1,0 +1,118 @@
+<section class="checkout container">
+  <header class="checkout__header">
+    <p class="eyebrow">Almost there</p>
+    <h1 class="checkout__title">Checkout</h1>
+  </header>
+
+  @if (loading()) {
+    <div class="skeleton checkout__skeleton" aria-busy="true" aria-label="Loading cart"></div>
+  } @else if (cart.items().length === 0) {
+    <div class="status">
+      <h2>Your cart is empty</h2>
+      <p>Add something to your cart before checking out.</p>
+      <a class="btn" routerLink="/products">Continue shopping</a>
+    </div>
+  } @else {
+    <div class="checkout__layout">
+      <form class="form" [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
+        <fieldset class="form__group">
+          <legend class="eyebrow">Shipping address</legend>
+
+          <div class="form__row">
+            <label class="field">
+              <span>First name</span>
+              <input formControlName="firstName" autocomplete="given-name" />
+              <app-form-error [control]="form.controls.firstName" label="First name" />
+            </label>
+            <label class="field">
+              <span>Last name</span>
+              <input formControlName="lastName" autocomplete="family-name" />
+              <app-form-error [control]="form.controls.lastName" label="Last name" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Email</span>
+            <input type="email" formControlName="emailAddress" autocomplete="email" />
+            <app-form-error [control]="form.controls.emailAddress" label="Email" />
+          </label>
+
+          <label class="field">
+            <span>Address</span>
+            <input formControlName="addressLine" autocomplete="street-address" />
+            <app-form-error [control]="form.controls.addressLine" label="Address" />
+          </label>
+
+          <div class="form__row">
+            <label class="field">
+              <span>Country</span>
+              <input formControlName="country" autocomplete="country-name" />
+              <app-form-error [control]="form.controls.country" label="Country" />
+            </label>
+            <label class="field">
+              <span>State</span>
+              <input formControlName="state" autocomplete="address-level1" />
+              <app-form-error [control]="form.controls.state" label="State" />
+            </label>
+            <label class="field">
+              <span>ZIP code</span>
+              <input formControlName="zipCode" autocomplete="postal-code" />
+              <app-form-error [control]="form.controls.zipCode" label="ZIP code" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__group">
+          <legend class="eyebrow">Payment</legend>
+          <!-- Only the method is sent. Card details would go to a payment provider, never to us. -->
+          <div class="payment">
+            @for (method of paymentMethods; track method.value) {
+              <label class="payment__option">
+                <input type="radio" formControlName="paymentMethod" [value]="method.value" />
+                {{ method.label }}
+              </label>
+            }
+          </div>
+        </fieldset>
+
+        <button
+          type="submit"
+          class="btn btn--primary btn--block btn--lg"
+          [disabled]="cart.busy()"
+        >
+          {{ pricesChanged() ? 'Confirm new total' : 'Place order' }} —
+          {{ cart.total() | currency: 'USD' }}
+        </button>
+      </form>
+
+      <aside class="summary" aria-label="Order summary">
+        <p class="eyebrow">Order summary</p>
+        @if (pricesChanged()) {
+          <p class="summary__notice" role="status">
+            Prices changed since you opened your cart. Check the new total before confirming.
+          </p>
+        }
+        <ul class="summary__lines">
+          @for (item of cart.items(); track item.productId + item.color) {
+            <li>
+              <app-product-thumb
+                class="summary__thumb"
+                [imageFile]="cart.imageFile(item.productId)"
+                [name]="item.productName"
+              />
+              <span class="summary__name">
+                {{ item.quantity }} × {{ item.productName }} ({{ item.color }})
+              </span>
+              <span>{{ item.lineTotal | currency: 'USD' }}</span>
+            </li>
+          }
+        </ul>
+        <p class="summary__total">
+          <span>Total</span>
+          <span>{{ cart.total() | currency: 'USD' }}</span>
+        </p>
+        <a class="summary__edit" routerLink="/cart">Edit cart</a>
+      </aside>
+    </div>
+  }
+</section>

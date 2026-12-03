@@ -1,8 +1,8 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ApiError } from '../../../core/http/api-error';
-import { BannerService } from '../../../shared/banner/banner.service';
+import { ApiError } from '@core/http/api-error';
+import { BannerService } from '@shared/banner/banner.service';
 import { ProductsService } from '../products.service';
 import { ProductImagePipe } from '../product-image.pipe';
 

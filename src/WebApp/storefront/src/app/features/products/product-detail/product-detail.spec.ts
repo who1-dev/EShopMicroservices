@@ -4,8 +4,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter } from '@angular/router';
 import { ProductDetail } from './product-detail';
 import { Product } from '../product.model';
-import { apiErrorInterceptor } from '../../../core/http/api-error.interceptor';
-import { CartService } from '../../cart/cart.service';
+import { apiErrorInterceptor } from '@core/http/api-error.interceptor';
+import { AuthService } from '@core/auth/auth.service';
 
 describe('ProductDetail', () => {
   let fixture: ComponentFixture<ProductDetail>;
@@ -59,6 +59,9 @@ describe('ProductDetail', () => {
     await fixture.whenStable();
     const el: HTMLElement = fixture.nativeElement;
 
+    TestBed.inject(AuthService).user.set({ id: 'u1', name: 'customer', roles: [], logoutUrl: '' });
+    await fixture.whenStable();
+
     // Default selection is Black, quantity 1.
     const radios = el.querySelectorAll<HTMLInputElement>('input[name="color"]');
     expect([...radios].map((r) => r.value)).toEqual(['Black', 'White']);
@@ -79,8 +82,24 @@ describe('ProductDetail', () => {
 
     el.querySelector<HTMLButtonElement>('.detail__button')!.click();
 
-    const items = TestBed.inject(CartService).items();
-    expect(items).toEqual([{ product, color: 'White', quantity: 3 }]);
+    // The cart is stored server-side: only product, color and quantity are sent, never a price.
+    const store = httpTesting.expectOne('/basket-service/basket');
+    expect(store.request.method).toBe('POST');
+    expect(store.request.body).toEqual({
+      items: [{ productId: 'abc-123', color: 'White', quantity: 3 }],
+    });
+  });
+
+  it('asks anonymous visitors to log in instead of adding to the cart', async () => {
+    TestBed.inject(AuthService).user.set(null);
+    const login = vi.spyOn(TestBed.inject(AuthService), 'login').mockImplementation(() => {});
+    httpTesting.expectOne('/catalog-service/products/abc-123').flush({ product });
+    await fixture.whenStable();
+    const button = fixture.nativeElement.querySelector('.detail__button') as HTMLButtonElement;
+
+    expect(button.textContent).toContain('Log in to add to cart');
+    button.click();
+    expect(login).toHaveBeenCalled();
   });
 
   it('clamps typed quantities to 1..99', async () => {
