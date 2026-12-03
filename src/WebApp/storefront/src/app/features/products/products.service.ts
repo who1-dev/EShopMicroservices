@@ -56,10 +56,10 @@ export class ProductsService {
       .pipe(tap(() => this.products.reload()));
   }
 
-  // PUT /products
-  update(request: UpdateProductRequest): Observable<UpdateProductResponse> {
+  // PUT /products/{id}: the id comes from the route, the body holds the other fields.
+  update(id: string, request: UpdateProductRequest): Observable<UpdateProductResponse> {
     return this.http
-      .put<UpdateProductResponse>(BASE_URL, request)
+      .put<UpdateProductResponse>(`${BASE_URL}/${id}`, request)
       .pipe(tap(() => this.products.reload()));
   }
 

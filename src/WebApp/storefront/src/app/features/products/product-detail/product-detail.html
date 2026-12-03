@@ -109,9 +109,14 @@
         <button
           type="button"
           class="btn btn--primary btn--block btn--lg detail__button"
+          [disabled]="cartService.busy()"
           (click)="addToCart(p)"
         >
-          Add to cart — {{ p.price * quantity() | currency: 'USD' }}
+          @if (auth.isAuthenticated()) {
+            Add to cart — {{ p.price * quantity() | currency: 'USD' }}
+          } @else {
+            Log in to add to cart
+          }
         </button>
       </div>
     </article>

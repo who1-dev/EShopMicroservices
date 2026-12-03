@@ -60,8 +60,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1px;
-      background: var(--text);
+      height: 2px;
+      background: var(--accent);
       transform: scaleX(0);
       transition: transform 0.3s var(--ease);
     }
@@ -71,7 +71,8 @@
     }
 
     &--active {
-      color: var(--text);
+      color: var(--accent);
+      font-weight: 600;
 
       &::after {
         transform: scaleX(1);
@@ -90,21 +91,39 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 3rem 1.75rem;
+  gap: 2rem 1.5rem;
 
   &__empty {
     grid-column: 1 / -1;
   }
 }
 
+// Bordered card with a crisp edge; lifts slightly on hover.
 .card {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    border-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 0.25s var(--ease);
 
-  // Base tile styles come from the global .media-tile class.
+  &:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+
+  // Base tile styles come from the global .media-tile class. Inside the card, the card draws the edge.
   &__media {
     aspect-ratio: 4 / 5;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
 
     // Full-width single column on phones: a square tile keeps more of the card on screen.
     @media (max-width: 640px) {
@@ -128,6 +147,7 @@
     flex-direction: column;
     flex: 1;
     gap: 0.45rem;
+    padding: 1.1rem 1.25rem 1.25rem;
   }
 
   &__category {
@@ -147,6 +167,7 @@
       transition: background-size 0.3s var(--ease);
 
       &:hover {
+        color: var(--accent);
         background-size: 100% 1px;
       }
     }
@@ -165,8 +186,8 @@
   }
 
   &__price {
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   &__button {

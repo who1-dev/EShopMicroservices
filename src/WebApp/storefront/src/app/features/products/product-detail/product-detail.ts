@@ -1,9 +1,10 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ApiError } from '../../../core/http/api-error';
-import { BannerService } from '../../../shared/banner/banner.service';
-import { CartService } from '../../cart/cart.service';
+import { AuthService } from '@core/auth/auth.service';
+import { ApiError } from '@core/http/api-error';
+import { BannerService } from '@shared/banner/banner.service';
+import { CartService, MAX_QUANTITY } from '@features/cart/cart.service';
 import { PRODUCT_COLORS, Product, ProductColor } from '../product.model';
 import { ProductsService } from '../products.service';
 import { ProductImagePipe } from '../product-image.pipe';
@@ -16,12 +17,13 @@ import { ProductImagePipe } from '../product-image.pipe';
 })
 export class ProductDetail {
   private readonly productsService = inject(ProductsService);
-  private readonly cartService = inject(CartService);
+  protected readonly cartService = inject(CartService);
+  protected readonly auth = inject(AuthService);
   private readonly bannerService = inject(BannerService);
   private errorBannerId: number | null = null;
 
   protected readonly colors = PRODUCT_COLORS;
-  protected readonly maxQuantity = 99;
+  protected readonly maxQuantity = MAX_QUANTITY;
 
   // Route param from /products/:id, bound via withComponentInputBinding().
   readonly id = input<string>();
@@ -78,11 +80,21 @@ export class ProductDetail {
     input.value = String(quantity);
   }
 
-  protected addToCart(product: Product): void {
+  // The cart is stored by the Basket service, which needs a session: log in first, then come back here.
+  protected async addToCart(product: Product): Promise<void> {
+    if (!this.auth.isAuthenticated()) {
+      this.auth.login();
+      return;
+    }
+
     const quantity = this.quantity();
     const color = this.color();
-    this.cartService.add(product, color, quantity);
-    this.bannerService.success(`${quantity} × ${product.name} (${color}) added to cart.`);
+    try {
+      await this.cartService.add(product.id, color, quantity);
+      this.bannerService.success(`${quantity} × ${product.name} (${color}) added to cart.`);
+    } catch (error) {
+      this.bannerService.error(error instanceof ApiError ? error : 'Could not add the item to your cart.');
+    }
   }
 
   private clampQuantity(value: number): number {

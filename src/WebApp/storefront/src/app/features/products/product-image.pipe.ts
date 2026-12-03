@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
-import { IMAGE_BASE_URL } from '../../core/config/image-base-url';
+import { IMAGE_BASE_URL } from '@core/config/image-base-url';
 
 const ABSOLUTE_URL = /^(?:[a-z][a-z\d+\-.]*:)?\/\//i;
 

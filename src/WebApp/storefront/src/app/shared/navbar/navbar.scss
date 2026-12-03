@@ -6,6 +6,7 @@
   background: color-mix(in oklch, var(--bg) 88%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -27,6 +28,12 @@
     text-transform: uppercase;
     text-decoration: none;
     color: var(--text);
+
+    // Gold full stop after the name: a small brand mark.
+    &::after {
+      content: '.';
+      color: var(--gold);
+    }
   }
 
   &__toggle {
@@ -72,8 +79,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1px;
-      background: currentColor;
+      height: 2px;
+      background: var(--accent);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.3s var(--ease);
@@ -88,7 +95,8 @@
     }
 
     &--active {
-      color: var(--text);
+      color: var(--accent);
+      font-weight: 600;
 
       &::after {
         transform: scaleX(1);
@@ -101,16 +109,17 @@
     flex: 1;
     max-width: 300px;
     margin-left: auto;
-    border: 1px solid transparent;
-    border-radius: 999px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     background: var(--surface);
     transition:
       border-color 0.2s var(--ease),
       background-color 0.2s var(--ease);
 
     &:focus-within {
-      border-color: var(--text);
-      background: #fff;
+      border-color: var(--accent);
+      background: var(--paper);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     input {
@@ -137,7 +146,7 @@
       cursor: pointer;
 
       &:hover {
-        color: var(--text);
+        color: var(--accent);
       }
     }
   }
@@ -147,12 +156,13 @@
     display: grid;
     place-items: center;
     padding: 0.5rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     color: var(--text);
     transition: background-color 0.2s var(--ease);
 
     &:hover {
-      background: var(--surface);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
   }
 
@@ -164,8 +174,9 @@
     height: 1.2rem;
     padding: 0 0.3rem;
     border-radius: 999px;
-    background: var(--text);
-    color: var(--bg);
+    background: var(--gold);
+    box-shadow: 0 0 0 2px var(--bg);
+    color: var(--text);
     font-size: 0.65rem;
     font-weight: 600;
     line-height: 1.2rem;
@@ -190,21 +201,30 @@
 
   &__role {
     padding: 0.15rem 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--muted);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-sm);
+    background: var(--gold-soft);
+    color: var(--text-soft);
+    text-decoration: none;
     font-size: 0.6rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+
+    &:hover,
+    &--active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
   }
 
   &__auth-button {
     padding: 0.45rem 1rem;
-    border: 1px solid var(--text);
-    border-radius: 999px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
     background: none;
-    color: var(--text);
+    color: var(--accent);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.16em;
@@ -215,8 +235,8 @@
       color 0.2s var(--ease);
 
     &:hover {
-      background: var(--text);
-      color: var(--bg);
+      background: var(--accent);
+      color: var(--accent-contrast);
     }
   }
 }

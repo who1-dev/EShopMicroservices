@@ -81,8 +81,16 @@
     @if (auth.user(); as user) {
       <span class="navbar__user" [title]="user.name">{{ user.name }}</span>
       @if (auth.isAdmin()) {
-        <!-- Display only: admin links go here once Catalog management exists. -->
-        <span class="navbar__role">Admin</span>
+        <!-- Display only: the services check the admin role on every call. -->
+        <a
+          class="navbar__role"
+          routerLink="/admin/orders"
+          routerLinkActive="navbar__role--active"
+          title="All orders"
+          (click)="closeMenu()"
+        >
+          Admin
+        </a>
       }
       <button type="button" class="navbar__auth-button" (click)="auth.logout()">Logout</button>
     } @else {

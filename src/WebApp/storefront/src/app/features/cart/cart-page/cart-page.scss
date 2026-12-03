@@ -1,0 +1,178 @@
+:host {
+  display: block;
+}
+
+.cart {
+  max-width: 900px;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 5rem;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+  }
+
+  &__notice {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in oklch, var(--gold) 45%, transparent);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius-sm);
+    background: var(--gold-soft);
+    color: var(--text-soft);
+    font-size: 0.85rem;
+  }
+
+  &__lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__skeleton {
+    height: 6rem;
+  }
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+
+  @media (max-width: 640px) {
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+  }
+
+  &__thumb {
+    display: block;
+    line-height: 0;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  // Discounted price in gold, the original struck through.
+  &__unit {
+    color: var(--muted);
+    font-size: 0.85rem;
+
+    &:has(s) {
+      color: color-mix(in oklch, var(--gold) 70%, black);
+      font-weight: 600;
+    }
+
+    s {
+      margin-left: 0.4rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+  }
+
+  &__total {
+    min-width: 6rem;
+    text-align: right;
+    font-weight: 500;
+  }
+
+  &__remove {
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      color: var(--danger);
+    }
+  }
+}
+
+// Same look as the product page's quantity stepper, with a read-only value.
+.stepper {
+  display: inline-flex;
+  height: 2.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+
+  button {
+    width: 2.5rem;
+    border: none;
+    background: none;
+    font-size: 1rem;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    &:disabled {
+      color: var(--border);
+      cursor: not-allowed;
+    }
+  }
+
+  &__value {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    border-inline: 1px solid var(--border);
+    font-weight: 500;
+  }
+}

@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../core/auth/auth.service';
-import { CartService } from '../../features/cart/cart.service';
+import { AuthService } from '@core/auth/auth.service';
+import { CartService } from '@features/cart/cart.service';
 
 interface NavLink {
   label: string;

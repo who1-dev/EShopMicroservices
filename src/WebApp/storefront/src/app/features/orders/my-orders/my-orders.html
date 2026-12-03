@@ -1,0 +1,70 @@
+<section class="orders container">
+  <header class="orders__header">
+    <p class="eyebrow">Your account</p>
+    <h1 class="orders__title">Orders</h1>
+    <button
+      type="button"
+      class="btn"
+      [disabled]="resource.isLoading()"
+      (click)="resource.reload()"
+    >
+      Refresh
+    </button>
+  </header>
+
+  @if (resource.isLoading() && !orders().length) {
+    @for (i of [0, 1]; track i) {
+      <div class="skeleton orders__skeleton" aria-busy="true"></div>
+    }
+  } @else if (resource.error()) {
+    <div class="status">
+      <h2>We couldn't load your orders</h2>
+      <p>Please check your connection and try again.</p>
+      <button type="button" class="btn" (click)="resource.reload()">Try again</button>
+    </div>
+  } @else {
+    <ul class="orders__list">
+      @for (order of orders(); track order.id) {
+        <li class="order">
+          <header class="order__header">
+            <div>
+              <p class="eyebrow">Order</p>
+              <p class="order__id" [title]="order.id">#{{ order.id | slice: 0 : 8 }}</p>
+            </div>
+            <app-order-status-badge [status]="order.status" />
+          </header>
+
+          <ul class="order__items">
+            @for (item of order.orderItems; track item.productId) {
+              <li>
+                <a [routerLink]="['/products', item.productId]">
+                  {{ item.quantity }} × {{ productName(item.productId) }}
+                </a>
+                <span>{{ item.price * item.quantity | currency: 'USD' }}</span>
+              </li>
+            }
+          </ul>
+
+          <footer class="order__footer">
+            <p class="order__meta">
+              {{ paymentLabels[order.payment.paymentMethod] }}
+              @if (order.payment.reference) {
+                · <span class="order__reference">{{ order.payment.reference }}</span>
+              }
+              <br />
+              Ships to {{ order.shippingAddress.addressLine }}, {{ order.shippingAddress.state }},
+              {{ order.shippingAddress.country }}
+            </p>
+            <p class="order__total">{{ total(order) | currency: 'USD' }}</p>
+          </footer>
+        </li>
+      } @empty {
+        <li class="status">
+          <h2>No orders yet</h2>
+          <p>Just checked out? Orders are created in the background: refresh in a few seconds.</p>
+          <a class="btn" routerLink="/products">Continue shopping</a>
+        </li>
+      }
+    </ul>
+  }
+</section>

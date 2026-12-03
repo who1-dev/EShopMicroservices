@@ -1,8 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Banner } from './shared/banner/banner';
-import { Navbar } from './shared/navbar/navbar';
-import { BannerService } from './shared/banner/banner.service';
+import { Banner } from '@shared/banner/banner';
+import { Navbar } from '@shared/navbar/navbar';
+import { BannerService } from '@shared/banner/banner.service';
 
 @Component({
   imports: [RouterOutlet, Banner, Navbar],

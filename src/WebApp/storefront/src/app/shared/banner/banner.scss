@@ -4,6 +4,7 @@
   gap: 0.75rem;
   padding: 0.75rem 1rem;
   border: 1px solid var(--banner-border);
+  border-left: 4px solid var(--banner-accent);
   border-radius: var(--radius);
   background: var(--banner-bg);
   color: var(--banner-text);
@@ -12,17 +13,17 @@
 }
 
 :host(.banner--success) {
-  --banner-bg: oklch(96% 0.04 150);
-  --banner-border: oklch(80% 0.1 150);
-  --banner-text: oklch(35% 0.1 150);
-  --banner-accent: oklch(55% 0.15 150);
+  --banner-bg: var(--success-soft);
+  --banner-border: color-mix(in oklch, var(--success) 35%, transparent);
+  --banner-text: color-mix(in oklch, var(--success) 75%, black);
+  --banner-accent: var(--success);
 }
 
 :host(.banner--error) {
-  --banner-bg: oklch(96% 0.03 25);
-  --banner-border: oklch(82% 0.09 25);
-  --banner-text: oklch(40% 0.15 25);
-  --banner-accent: oklch(57% 0.2 25);
+  --banner-bg: var(--danger-soft);
+  --banner-border: color-mix(in oklch, var(--danger) 35%, transparent);
+  --banner-text: color-mix(in oklch, var(--danger) 80%, black);
+  --banner-accent: var(--danger);
 }
 
 .banner {
@@ -34,7 +35,7 @@
     height: 1.5rem;
     border-radius: 50%;
     background: var(--banner-accent);
-    color: #fff;
+    color: var(--paper);
     font-size: 0.875rem;
     font-weight: 700;
   }

@@ -29,7 +29,7 @@ export interface CreateProductResponse {
   id: string;
 }
 
-export type UpdateProductRequest = Product;
+export type UpdateProductRequest = Omit<Product, 'id'>;
 
 export interface UpdateProductResponse {
   isSuccess: boolean;

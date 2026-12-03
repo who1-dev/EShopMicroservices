@@ -1,0 +1,101 @@
+<section class="cart container">
+  <header class="cart__header">
+    <p class="eyebrow">Your selection</p>
+    <h1 class="cart__title">Cart</h1>
+  </header>
+
+  @if (loading()) {
+    <div class="cart__lines" aria-busy="true" aria-label="Loading cart">
+      @for (i of [0, 1]; track i) {
+        <div class="skeleton cart__skeleton"></div>
+      }
+    </div>
+  } @else if (loadFailed()) {
+    <div class="status">
+      <h2>We couldn't load your cart</h2>
+      <p>Please check your connection and try again.</p>
+      <button type="button" class="btn" (click)="reload()">Try again</button>
+    </div>
+  } @else if (cart.items().length === 0 && cart.unavailableProductIds().length === 0) {
+    <div class="status">
+      <h2>Your cart is empty</h2>
+      <p>Browse the collection and add something you like.</p>
+      <a class="btn" routerLink="/products">Continue shopping</a>
+    </div>
+  } @else {
+    @if (cart.unavailableProductIds().length) {
+      <p class="cart__notice" role="status">
+        {{ cart.unavailableProductIds().length === 1 ? 'One item is' : 'Some items are' }} no
+        longer available and won't be ordered. They'll be removed the next time you change your
+        cart.
+      </p>
+    }
+
+    <ul class="cart__lines">
+      @for (item of cart.items(); track item.productId + item.color) {
+        <li class="line">
+          <a class="line__thumb" [routerLink]="['/products', item.productId]" tabindex="-1">
+            <app-product-thumb
+              [imageFile]="cart.imageFile(item.productId)"
+              [name]="item.productName"
+            />
+          </a>
+          <div class="line__info">
+            <a class="line__name" [routerLink]="['/products', item.productId]">
+              {{ item.productName }}
+            </a>
+            <p class="eyebrow">{{ item.color }}</p>
+            <p class="line__unit">
+              {{ item.price | currency: 'USD' }}
+              @if (item.discount > 0) {
+                <s>{{ item.unitPrice | currency: 'USD' }}</s>
+              }
+            </p>
+          </div>
+
+          <div class="stepper" [attr.aria-label]="'Quantity of ' + item.productName">
+            <button
+              type="button"
+              aria-label="Decrease quantity"
+              [disabled]="cart.busy() || item.quantity <= 1"
+              (click)="changeQuantity(item, -1)"
+            >
+              −
+            </button>
+            <span class="stepper__value">{{ item.quantity }}</span>
+            <button
+              type="button"
+              aria-label="Increase quantity"
+              [disabled]="cart.busy() || item.quantity >= maxQuantity"
+              (click)="changeQuantity(item, 1)"
+            >
+              +
+            </button>
+          </div>
+
+          <p class="line__total">{{ item.lineTotal | currency: 'USD' }}</p>
+
+          <button
+            type="button"
+            class="line__remove"
+            [disabled]="cart.busy()"
+            [attr.aria-label]="'Remove ' + item.productName"
+            (click)="remove(item)"
+          >
+            Remove
+          </button>
+        </li>
+      }
+    </ul>
+
+    <footer class="cart__summary">
+      <p class="cart__total">
+        <span class="eyebrow">Total</span>
+        {{ cart.total() | currency: 'USD' }}
+      </p>
+      @if (cart.items().length) {
+        <a class="btn btn--primary btn--lg" routerLink="/checkout">Checkout</a>
+      }
+    </footer>
+  }
+</section>
