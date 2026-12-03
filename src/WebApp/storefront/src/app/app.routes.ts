@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
 
 const productList = () =>
   import('./features/products/product-list/product-list').then((m) => m.ProductList);
@@ -13,7 +14,7 @@ export const routes: Routes = [
   { path: 'products', loadComponent: productList },
   { path: 'products/:id', loadComponent: productDetail},
   { path: 'cart', loadComponent: placeholder, data: { title: 'Cart' } },
-  { path: 'orders', loadComponent: placeholder, data: { title: 'Orders' } },
+  { path: 'orders', loadComponent: placeholder, data: { title: 'Orders' }, canActivate: [authGuard] },
   { path: 'contact', loadComponent: placeholder, data: { title: 'Contact' } },
   { path: '**', redirectTo: '' },
 ];
