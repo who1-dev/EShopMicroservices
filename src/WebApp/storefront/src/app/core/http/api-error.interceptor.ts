@@ -16,7 +16,7 @@ export const apiErrorInterceptor: HttpInterceptorFn = (req, next) =>
     }),
   );
 
-// Covers the status codes the backend can produce: CustomExceptionHandler (400/404/500),
+// Covers the status codes the backend can produce: CustomExceptionHandler (400/404/409/500),
 // the services' authorization (401/403) and the YARP gateway (401/429/502/503/504).
 function handleError(req: HttpRequest<unknown>, error: ApiError): void {
   const context = `[${req.method} ${req.urlWithParams}] ${error.status}`;
@@ -49,6 +49,11 @@ function handleError(req: HttpRequest<unknown>, error: ApiError): void {
     // 404: NotFoundException.
     case HttpStatusCode.NotFound:
       console.warn(`${context} Not found`, error);
+      break;
+
+    // 409: ConflictException (e.g. basket prices changed before checkout).
+    case HttpStatusCode.Conflict:
+      console.warn(`${context} Conflict`, error);
       break;
 
     // 429: Gateway rate limiter.
