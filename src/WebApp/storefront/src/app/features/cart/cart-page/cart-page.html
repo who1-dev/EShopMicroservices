@@ -25,9 +25,8 @@
   } @else {
     @if (cart.unavailableProductIds().length) {
       <p class="cart__notice" role="status">
-        {{ cart.unavailableProductIds().length === 1 ? 'One item is' : 'Some items are' }} no
-        longer available and won't be ordered. They'll be removed the next time you change your
-        cart.
+        {{ cart.unavailableProductIds().length === 1 ? 'One item is' : 'Some items are' }} no longer
+        available and won't be ordered. They'll be removed the next time you change your cart.
       </p>
     }
 

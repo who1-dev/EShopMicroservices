@@ -75,11 +75,7 @@
           </div>
         </fieldset>
 
-        <button
-          type="submit"
-          class="btn btn--primary btn--block btn--lg"
-          [disabled]="cart.busy()"
-        >
+        <button type="submit" class="btn btn--primary btn--block btn--lg" [disabled]="cart.busy()">
           {{ pricesChanged() ? 'Confirm new total' : 'Place order' }} —
           {{ cart.total() | currency: 'USD' }}
         </button>

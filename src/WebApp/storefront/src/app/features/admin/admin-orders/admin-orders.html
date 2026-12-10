@@ -112,7 +112,9 @@
                         (change)="selectedStatus.set(+$any($event.target).value)"
                       >
                         @for (s of statuses; track s.value) {
-                          <option [value]="s.value" [selected]="s.value === selectedStatus()">{{ s.label }}</option>
+                          <option [value]="s.value" [selected]="s.value === selectedStatus()">
+                            {{ s.label }}
+                          </option>
                         }
                       </select>
                       <button
@@ -127,7 +129,9 @@
 
                     @if (confirmingDelete()) {
                       <div class="manage__confirm" role="alert">
-                        <p>Delete this order for good? To keep a record, set it to Cancelled instead.</p>
+                        <p>
+                          Delete this order for good? To keep a record, set it to Cancelled instead.
+                        </p>
                         <div class="manage__row">
                           <button
                             type="button"

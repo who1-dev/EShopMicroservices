@@ -38,9 +38,7 @@ export class OrdersService {
   // PUT /orders/{id} (admin only). The server takes the whole order but only changes the name,
   // addresses and status: items and payment are fixed once the order is placed.
   async updateStatus(order: Order, status: OrderStatus): Promise<void> {
-    await firstValueFrom(
-      this.http.put(`${BASE_URL}/${order.id}`, { order: { ...order, status } }),
-    );
+    await firstValueFrom(this.http.put(`${BASE_URL}/${order.id}`, { order: { ...order, status } }));
   }
 
   // DELETE /orders/{id} (admin only). Removes the order for good: prefer Cancelled.
