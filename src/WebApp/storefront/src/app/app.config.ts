@@ -25,5 +25,5 @@ export const appConfig: ApplicationConfig = {
       await auth.load();
       if (auth.isAuthenticated()) cart.load().catch(() => undefined);
     }),
-  ]
+  ],
 };

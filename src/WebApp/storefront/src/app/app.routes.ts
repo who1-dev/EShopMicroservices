@@ -14,7 +14,6 @@ const adminOrders = () =>
   import('@features/admin/admin-orders/admin-orders').then((m) => m.AdminOrders);
 const myOrders = () => import('@features/orders/my-orders/my-orders').then((m) => m.MyOrders);
 
-
 export const routes: Routes = [
   { path: '', loadComponent: productList },
   { path: 'products', loadComponent: productList },

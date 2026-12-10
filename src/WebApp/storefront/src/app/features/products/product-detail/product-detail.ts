@@ -93,7 +93,9 @@ export class ProductDetail {
       await this.cartService.add(product.id, color, quantity);
       this.bannerService.success(`${quantity} × ${product.name} (${color}) added to cart.`);
     } catch (error) {
-      this.bannerService.error(error instanceof ApiError ? error : 'Could not add the item to your cart.');
+      this.bannerService.error(
+        error instanceof ApiError ? error : 'Could not add the item to your cart.',
+      );
     }
   }
 

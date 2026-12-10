@@ -64,7 +64,10 @@ export class AdminOrders {
 
   // Item names for the expanded order only, looked up in the Catalog.
   protected readonly products = rxResource({
-    params: () => this.orders().find((o) => o.id === this.expandedId())?.orderItems.map((i) => i.productId),
+    params: () =>
+      this.orders()
+        .find((o) => o.id === this.expandedId())
+        ?.orderItems.map((i) => i.productId),
     stream: ({ params }) => this.lookup.byIds(params),
     defaultValue: new Map(),
   });
@@ -144,7 +147,11 @@ export class AdminOrders {
   }
 
   // Saves a change, then reloads the page of orders so the table shows what the server stored.
-  private async run(action: () => Promise<void>, success: string, failure: string): Promise<boolean> {
+  private async run(
+    action: () => Promise<void>,
+    success: string,
+    failure: string,
+  ): Promise<boolean> {
     this.saving.set(true);
     try {
       await action();

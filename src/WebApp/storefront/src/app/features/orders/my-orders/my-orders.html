@@ -2,12 +2,7 @@
   <header class="orders__header">
     <p class="eyebrow">Your account</p>
     <h1 class="orders__title">Orders</h1>
-    <button
-      type="button"
-      class="btn"
-      [disabled]="resource.isLoading()"
-      (click)="resource.reload()"
-    >
+    <button type="button" class="btn" [disabled]="resource.isLoading()" (click)="resource.reload()">
       Refresh
     </button>
   </header>

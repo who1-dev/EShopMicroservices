@@ -28,7 +28,11 @@ export class BannerService {
 
   error(error: ApiError | string, details: string[] = []): number {
     if (error instanceof ApiError) {
-      return this.show('error', error.message, error.validationErrors.map((e) => e.errorMessage));
+      return this.show(
+        'error',
+        error.message,
+        error.validationErrors.map((e) => e.errorMessage),
+      );
     }
     return this.show('error', error, details);
   }
