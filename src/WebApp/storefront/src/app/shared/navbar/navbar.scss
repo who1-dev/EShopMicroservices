@@ -104,6 +104,91 @@
     }
   }
 
+  // Orders dropdown (admins): opens on hover, keyboard focus (not mouse focus, so it closes
+  // after a click), or when the toggle is clicked/tapped.
+  &__dropdown {
+    position: relative;
+
+    &:hover,
+    &:has(:focus-visible),
+    &--open {
+      .navbar__submenu {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &__dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+
+    svg {
+      transition: transform 0.2s var(--ease);
+    }
+  }
+
+  &__dropdown:hover &__dropdown-toggle,
+  &__dropdown--open &__dropdown-toggle {
+    color: var(--text);
+
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__submenu {
+    position: absolute;
+    top: 100%; // flush under the toggle, so hover isn't lost on the way down
+    left: -0.9rem;
+    z-index: 10;
+    min-width: 11rem;
+    margin: 0;
+    padding: 0.4rem;
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+    list-style: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.15s var(--ease),
+      transform 0.15s var(--ease),
+      visibility 0.15s;
+  }
+
+  &__sublink {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--radius-sm);
+    color: var(--text-soft);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    &--active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+
   &__search {
     display: flex;
     flex: 1;
@@ -284,6 +369,34 @@
       &::after {
         display: none;
       }
+    }
+
+    // On small screens the dropdown's links are always shown, indented under it.
+    &__dropdown-toggle {
+      width: 100%;
+      cursor: default;
+
+      svg {
+        display: none;
+      }
+    }
+
+    &__submenu {
+      position: static;
+      min-width: 0;
+      padding: 0 0 0 1rem;
+      border: none;
+      box-shadow: none;
+      background: none;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    &__sublink {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
     }
 
     &__search {

@@ -21,19 +21,58 @@
 
   <div id="navbar-menu" class="navbar__menu" [class.navbar__menu--open]="menuOpen()">
     <ul class="navbar__links">
-      @for (link of links; track link.path) {
-        <li>
-          <a
-            class="navbar__link"
-            [routerLink]="link.path"
-            routerLinkActive="navbar__link--active"
-            [routerLinkActiveOptions]="{ exact: link.exact }"
-            ariaCurrentWhenActive="page"
-            (click)="closeMenu()"
+      @for (link of links(); track link.label) {
+        @if (link.children; as children) {
+          <li
+            class="navbar__dropdown"
+            [class.navbar__dropdown--open]="openDropdown() === link.path"
+            (focusout)="onDropdownFocusOut($event)"
+            (keydown.escape)="openDropdown.set(null)"
           >
-            {{ link.label }}
-          </a>
-        </li>
+            <button
+              type="button"
+              class="navbar__link navbar__dropdown-toggle"
+              [class.navbar__link--active]="isDropdownActive(link)"
+              aria-haspopup="true"
+              [attr.aria-expanded]="openDropdown() === link.path"
+              [attr.aria-controls]="'nav-dropdown-' + link.label"
+              (click)="toggleDropdown(link.path)"
+            >
+              {{ link.label }}
+              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" />
+              </svg>
+            </button>
+            <ul class="navbar__submenu" [id]="'nav-dropdown-' + link.label">
+              @for (child of children; track child.path) {
+                <li>
+                  <a
+                    class="navbar__sublink"
+                    [routerLink]="child.path"
+                    routerLinkActive="navbar__sublink--active"
+                    ariaCurrentWhenActive="page"
+                    (click)="closeMenu()"
+                  >
+                    {{ child.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </li>
+        } @else {
+          <li>
+            <a
+              class="navbar__link"
+              [routerLink]="link.path"
+              routerLinkActive="navbar__link--active"
+              [routerLinkActiveOptions]="{ exact: link.exact }"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
       }
     </ul>
 

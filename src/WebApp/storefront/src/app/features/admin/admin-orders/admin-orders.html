@@ -101,6 +101,63 @@
                       }
                     </dl>
                   </div>
+                  <div class="manage">
+                    <p class="eyebrow">Manage</p>
+                    <label class="manage__label" [for]="'status-' + order.id">Status</label>
+                    <div class="manage__row">
+                      <select
+                        class="manage__select"
+                        [id]="'status-' + order.id"
+                        [disabled]="saving()"
+                        (change)="selectedStatus.set(+$any($event.target).value)"
+                      >
+                        @for (s of statuses; track s.value) {
+                          <option [value]="s.value" [selected]="s.value === selectedStatus()">{{ s.label }}</option>
+                        }
+                      </select>
+                      <button
+                        type="button"
+                        class="btn btn--primary manage__btn"
+                        [disabled]="saving() || selectedStatus() === order.status"
+                        (click)="saveStatus(order)"
+                      >
+                        Save
+                      </button>
+                    </div>
+
+                    @if (confirmingDelete()) {
+                      <div class="manage__confirm" role="alert">
+                        <p>Delete this order for good? To keep a record, set it to Cancelled instead.</p>
+                        <div class="manage__row">
+                          <button
+                            type="button"
+                            class="btn manage__btn manage__btn--danger"
+                            [disabled]="saving()"
+                            (click)="deleteOrder(order)"
+                          >
+                            Yes, delete
+                          </button>
+                          <button
+                            type="button"
+                            class="btn manage__btn"
+                            [disabled]="saving()"
+                            (click)="confirmingDelete.set(false)"
+                          >
+                            Keep
+                          </button>
+                        </div>
+                      </div>
+                    } @else {
+                      <button
+                        type="button"
+                        class="manage__delete"
+                        [disabled]="saving()"
+                        (click)="confirmingDelete.set(true)"
+                      >
+                        Delete order
+                      </button>
+                    }
+                  </div>
                 </div>
               </td>
             </tr>

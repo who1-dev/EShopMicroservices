@@ -62,6 +62,10 @@
         <li class="status">
           <h2>No orders yet</h2>
           <p>Just checked out? Orders are created in the background: refresh in a few seconds.</p>
+          @if (auth.isAdmin()) {
+            <p>This page lists only your own orders. Customers' orders are under All orders.</p>
+            <a class="btn btn--primary" routerLink="/admin/orders">All orders</a>
+          }
           <a class="btn" routerLink="/products">Continue shopping</a>
         </li>
       }

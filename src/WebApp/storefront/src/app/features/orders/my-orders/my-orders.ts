@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { CurrencyPipe, SlicePipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '@core/auth/auth.service';
 import { ProductLookupService } from '@features/products/product-lookup.service';
 import { Order, PAYMENT_METHOD_LABELS, orderTotal } from '../order.model';
 import { OrderStatusBadge } from '../order-status-badge/order-status-badge';
@@ -15,6 +16,7 @@ import { OrdersService } from '../orders.service';
 })
 export class MyOrders {
   private readonly ordersService = inject(OrdersService);
+  protected readonly auth = inject(AuthService);
   private readonly lookup = inject(ProductLookupService);
 
   protected readonly paymentLabels = PAYMENT_METHOD_LABELS;
