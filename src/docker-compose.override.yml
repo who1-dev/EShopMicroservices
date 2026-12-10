@@ -44,6 +44,8 @@ services:
     restart: always
     ports:
       - "127.0.0.1:1433:1433"
+    volumes:
+      - orderdb_data:/var/opt/mssql   
     healthcheck:
       test: ["CMD-SHELL", "SQLCMDPASSWORD=$$SA_PASSWORD /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -Q 'SELECT 1' || exit 1"]
       interval: 10s
