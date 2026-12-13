@@ -95,6 +95,11 @@
     text-align: left;
     text-transform: uppercase;
     white-space: nowrap;
+
+    // `.table th` beats `.table__num` on specificity, so numeric headers need it here.
+    &.table__num {
+      text-align: right;
+    }
   }
 
   td {
