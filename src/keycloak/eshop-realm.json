@@ -35,7 +35,7 @@
   "duplicateEmailsAllowed": false,
   "resetPasswordAllowed": false,
   "editUsernameAllowed": false,
-  "bruteForceProtected": false,
+  "bruteForceProtected": true,
   "permanentLockout": false,
   "maxTemporaryLockouts": 0,
   "bruteForceStrategy": "MULTIPLE",
@@ -44,7 +44,7 @@
   "waitIncrementSeconds": 60,
   "quickLoginCheckMilliSeconds": 1000,
   "maxDeltaTimeSeconds": 43200,
-  "failureFactor": 30,
+  "failureFactor": 5,
   "roles": {
     "realm": [
       {
@@ -321,6 +321,7 @@
       ],
       "security-admin-console": [],
       "admin-cli": [],
+      "storefront-bff": [],
       "account-console": [],
       "broker": [
         {
@@ -425,6 +426,57 @@
     }
   },
   "groups": [],
+  "users": [
+    {
+      "id": "84a156e9-b62b-438b-ba7d-8dd375f63560",
+      "username": "customer",
+      "firstName": "Customer",
+      "lastName": "Demo",
+      "email": "customer@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "totp": false,
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-eshop"
+      ],
+      "notBefore": 0,
+      "groups": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "customer",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "d653e685-1927-4645-9283-763e5b7d9847",
+      "username": "storeadmin",
+      "firstName": "Store",
+      "lastName": "Demo",
+      "email": "storeadmin@example.com",
+      "emailVerified": true,
+      "enabled": true,
+      "totp": false,
+      "disableableCredentialTypes": [],
+      "requiredActions": [],
+      "realmRoles": [
+        "default-roles-eshop",
+        "admin"
+      ],
+      "notBefore": 0,
+      "groups": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "storeadmin",
+          "temporary": false
+        }
+      ]
+    }
+  ],
   "defaultRole": {
     "id": "617818b4-a473-41ce-92d0-f74acacadd72",
     "name": "default-roles-eshop",
@@ -477,57 +529,6 @@
   "webAuthnPolicyPasswordlessAvoidSameAuthenticatorRegister": false,
   "webAuthnPolicyPasswordlessAcceptableAaguids": [],
   "webAuthnPolicyPasswordlessExtraOrigins": [],
-  "users": [
-    {
-      "id": "84a156e9-b62b-438b-ba7d-8dd375f63560",
-      "username": "customer",
-      "firstName": "Customer",
-      "lastName": "Demo",
-      "email": "customer@example.com",
-      "emailVerified": true,
-      "enabled": true,
-      "totp": false,
-      "disableableCredentialTypes": [],
-      "requiredActions": [],
-      "realmRoles": [
-        "default-roles-eshop"
-      ],
-      "notBefore": 0,
-      "groups": [],
-      "credentials": [
-        {
-          "type": "password",
-          "value": "customer",
-          "temporary": false
-        }
-      ]
-    },
-    {
-      "id": "d653e685-1927-4645-9283-763e5b7d9847",
-      "username": "storeadmin",
-      "firstName": "Store",
-      "lastName": "Demo",
-      "email": "storeadmin@example.com",
-      "emailVerified": true,
-      "enabled": true,
-      "totp": false,
-      "disableableCredentialTypes": [],
-      "requiredActions": [],
-      "realmRoles": [
-        "default-roles-eshop",
-        "admin"
-      ],
-      "notBefore": 0,
-      "groups": [],
-      "credentials": [
-        {
-          "type": "password",
-          "value": "storeadmin",
-          "temporary": false
-        }
-      ]
-    }
-  ],
   "scopeMappings": [
     {
       "clientScope": "offline_access",
@@ -675,7 +676,8 @@
       "protocol": "openid-connect",
       "attributes": {
         "realm_client": "false",
-        "client.use.lightweight.access.token.enabled": "true"
+        "client.use.lightweight.access.token.enabled": "true",
+        "post.logout.redirect.uris": "+"
       },
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": true,
@@ -717,7 +719,8 @@
       "frontchannelLogout": false,
       "protocol": "openid-connect",
       "attributes": {
-        "realm_client": "true"
+        "realm_client": "true",
+        "post.logout.redirect.uris": "+"
       },
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": false,
@@ -759,7 +762,8 @@
       "frontchannelLogout": false,
       "protocol": "openid-connect",
       "attributes": {
-        "realm_client": "true"
+        "realm_client": "true",
+        "post.logout.redirect.uris": "+"
       },
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": false,
@@ -901,6 +905,90 @@
       "protocolMappers": [
         {
           "id": "4145915e-a782-4564-a330-c404c1182882",
+          "name": "eshop-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "id.token.claim": "false",
+            "lightweight.claim": "false",
+            "introspection.token.claim": "true",
+            "access.token.claim": "true",
+            "included.custom.audience": "eshop-api",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "roles",
+        "profile",
+        "basic",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "organization",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "fad55125-6d78-48da-90b8-f2e4327030df",
+      "clientId": "storefront-bff",
+      "name": "",
+      "description": "",
+      "rootUrl": "",
+      "adminUrl": "",
+      "baseUrl": "",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-bff-secret-change-me",
+      "redirectUris": [
+        "http://localhost:4200/signin-oidc"
+      ],
+      "webOrigins": [
+        ""
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "frontchannelLogout": true,
+      "protocol": "openid-connect",
+      "attributes": {
+        "client.secret.creation.time": "1795724410",
+        "client.introspection.response.allow.jwt.claim.enabled": "false",
+        "post.logout.redirect.uris": "http://localhost:4200/signout-callback-oidc",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "use.refresh.tokens": "true",
+        "realm_client": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "client.use.lightweight.access.token.enabled": "false",
+        "backchannel.logout.session.required": "true",
+        "client_credentials.use_refresh_token": "false",
+        "tls.client.certificate.bound.access.tokens": "false",
+        "require.pushed.authorization.requests": "false",
+        "acr.loa.map": "{}",
+        "display.on.consent.screen": "false",
+        "pkce.code.challenge.method": "S256",
+        "token.response.type.bearer.lower-case": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "251a6ce0-6436-4b82-863a-fe6425b436a2",
           "name": "eshop-api-audience",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-audience-mapper",
@@ -1273,6 +1361,7 @@
           "config": {
             "introspection.token.claim": "true",
             "multivalued": "true",
+            "userinfo.token.claim": "true",
             "user.attribute": "foo",
             "id.token.claim": "true",
             "access.token.claim": "true",
@@ -1404,12 +1493,13 @@
           "protocolMapper": "oidc-organization-membership-mapper",
           "consentRequired": false,
           "config": {
-            "id.token.claim": "true",
             "introspection.token.claim": "true",
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
             "access.token.claim": "true",
             "claim.name": "organization",
-            "jsonType.label": "String",
-            "multivalued": "true"
+            "jsonType.label": "String"
           }
         }
       ]
@@ -1433,7 +1523,8 @@
           "config": {
             "id.token.claim": "true",
             "introspection.token.claim": "true",
-            "access.token.claim": "true"
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
           }
         }
       ]
@@ -1544,8 +1635,9 @@
           "consentRequired": false,
           "config": {
             "user.session.note": "AUTH_TIME",
-            "id.token.claim": "true",
             "introspection.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
             "access.token.claim": "true",
             "claim.name": "auth_time",
             "jsonType.label": "long"
@@ -1601,14 +1693,14 @@
         "subComponents": {},
         "config": {
           "allowed-protocol-mapper-types": [
-            "oidc-usermodel-property-mapper",
             "oidc-address-mapper",
-            "saml-role-list-mapper",
             "saml-user-attribute-mapper",
-            "oidc-usermodel-attribute-mapper",
-            "oidc-sha256-pairwise-sub-mapper",
+            "oidc-usermodel-property-mapper",
             "oidc-full-name-mapper",
-            "saml-user-property-mapper"
+            "saml-user-property-mapper",
+            "oidc-usermodel-attribute-mapper",
+            "saml-role-list-mapper",
+            "oidc-sha256-pairwise-sub-mapper"
           ]
         }
       },
@@ -1652,14 +1744,14 @@
         "subComponents": {},
         "config": {
           "allowed-protocol-mapper-types": [
-            "saml-user-attribute-mapper",
-            "saml-role-list-mapper",
-            "oidc-sha256-pairwise-sub-mapper",
-            "oidc-usermodel-attribute-mapper",
-            "oidc-full-name-mapper",
             "saml-user-property-mapper",
             "oidc-address-mapper",
-            "oidc-usermodel-property-mapper"
+            "oidc-usermodel-attribute-mapper",
+            "oidc-usermodel-property-mapper",
+            "oidc-full-name-mapper",
+            "saml-user-attribute-mapper",
+            "saml-role-list-mapper",
+            "oidc-sha256-pairwise-sub-mapper"
           ]
         }
       },
@@ -1706,12 +1798,6 @@
         "providerId": "aes-generated",
         "subComponents": {},
         "config": {
-          "kid": [
-            "41255253-f4c4-48f2-a51f-983df2abcc61"
-          ],
-          "secret": [
-            "iuEzcQlEBekvOjFquyWtfg"
-          ],
           "priority": [
             "100"
           ]
@@ -1723,12 +1809,6 @@
         "providerId": "hmac-generated",
         "subComponents": {},
         "config": {
-          "kid": [
-            "9c0e0e4a-54cb-4207-939b-221f492a17e8"
-          ],
-          "secret": [
-            "48Yxdiualynf7O5pNxCcvjQ57CVwN1AZyhW-NabNeS1OVicOo-yfe-CIBfSfBjhr2iwcb1lUhZqdIaR7NzGvJTAgDpQbX5FC2rCivBEIshhXkym_GHWBx48RLRdW-V5Bc0FqFYxhAGvbjScYyT5DqdimnEyi7NZOZRVcHZ1p10k"
-          ],
           "priority": [
             "100"
           ],
@@ -1743,15 +1823,6 @@
         "providerId": "rsa-enc-generated",
         "subComponents": {},
         "config": {
-          "privateKey": [
-            "MIIEpQIBAAKCAQEA3kgvweJb9T0iR2RuBMVgvUeKMhyFa5G4vAqyYaczVzsKCeZ7y2BGRPdGc3/eGOFgkUvQQHzgwCEeOV3OIirduXLbdAKLfEBBrvVDbZD0TPkDP9CngJXRbkvlHEq+0AvMRhDzkPI3M5zD2VHvbZFHBLLRnsGq9Hb+1KVQ3ZiAu6F+Gge86/naPXDj3iGeYDHAjKejg4fJZA0TJ5FA4wU+B0PX6I91W+D63IR0xVFocySdPlIU6Th/urAsfnHSyo/hKzxnNuvzz2s+kKjiTBrjF1olBXiHaiAcnqnO4rJn518VEQFRJ9ljuTW3BW71nk3AXd7lOFPEpgnmD5x5B5VU0wIDAQABAoIBAE+Vp+eyrHsHKuVFy3BQ3PyYBx4/APQNJgfJiqmVDDhArqzxxUQBUddyc1p6HyJoW0NaUhMswul3UhN3Bw1LrLwvp+wG1zsi5IGIVd5+RkHi7CtmgPp0aZokeUDicCQb/UTe3933IxWLHMIL6H4hxDwl7BB7xcImcsHe+K+GYR0MH60cvwvY+gvFScPZqE3Y9xTuh1VX10s/FnCZP8Jt9FM2Ws/azWsLRdrUPOajFHsd+b1azqC8VSGQEo9/E3GkrAw6F/aO8NmV+g+vEwtquCv4t0GAJURj4B8za/lHtQRqJpLoGsY+MgfAvEYS7mmEdOU2HyzxUDh4b2gSs7Xonu0CgYEA9eTMPU+ybJ8xVrjG/N8ynXxiNJ6SCYIhEo3LGoeYbjmfijCNuffYQK8AnvNzIVJlPO8Jc9KIYAh3nrZQLxAc54iNLBJP3SiifZVRoHXWsoLdsnzKudqQyLu6zFV4TLmDN7PruDu5Xyny+m5DXAwQ73Z9doWevdCqc32ayg8MYkUCgYEA52r0X7KJDbidQ2RjUa+A4XDA45Ll0yNL5mt8Yfv8k6dy9PqtWEj8YjKZG3+eBB2uq0DF1AnPHYrmERK45ddTrtISKsxLJFqy9ZVFGxFrBJEM+JKwpGK78ymCtX80nXoj8qYJymgikVrg33B/SplbmvOZhyWbYXdN5QA1UsYa2DcCgYEA3c1gnf2ByJFghAVxGTCMC5rjSuuud302L/JPPsMJMIQx8QkTDqkOHGq/eKHJPEmCoJBOSneiJF3+6N8zPQCf0gpOrW5nM+svh3BljQQ+gg+hwxrmEvegmjEcsqx2M18zic911V2qPLkuP8+uWx1XOWn8iijFpBrRZhPqyFECrrECgYEAlpK+4q12A5mFqd3dyb6Z6xXES86+/zxOHGT/j3m4BBLF96RLuc/zd6lYec31cNQnXIJOtgKT4rMHs0AtUk9iwbMp4vL+SW9CVgyD5HLW4SfH+sznZm5fwH3X8GQORhC85xsl768GHvG0s22tRUq3kgDCem77xNUtt70E9RC1Us0CgYEAtCpfAF1uzs5F/XqqxyDqs9c9aRW9dApHVRh7mZ1IhqbNn3vS59X5mPSbEUwkN8vsxXRSk1h89GdlcMtAtD6lN2CBlv0oprkxPEhXuy7wLLpI+PNob4YLZnKUldgmbFF0bceo78ax0bpYpjtt4RpGFSHUeBCdRwgSg7BS8DKWTp4="
-          ],
-          "keyUse": [
-            "ENC"
-          ],
-          "certificate": [
-            "MIICmTCCAYECBgGhuLPEnTANBgkqhkiG9w0BAQsFADAQMQ4wDAYDVQQDDAVlc2hvcDAeFw0yNjExMDgwMTA3MzFaFw0zNjExMDgwMTA5MTFaMBAxDjAMBgNVBAMMBWVzaG9wMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3kgvweJb9T0iR2RuBMVgvUeKMhyFa5G4vAqyYaczVzsKCeZ7y2BGRPdGc3/eGOFgkUvQQHzgwCEeOV3OIirduXLbdAKLfEBBrvVDbZD0TPkDP9CngJXRbkvlHEq+0AvMRhDzkPI3M5zD2VHvbZFHBLLRnsGq9Hb+1KVQ3ZiAu6F+Gge86/naPXDj3iGeYDHAjKejg4fJZA0TJ5FA4wU+B0PX6I91W+D63IR0xVFocySdPlIU6Th/urAsfnHSyo/hKzxnNuvzz2s+kKjiTBrjF1olBXiHaiAcnqnO4rJn518VEQFRJ9ljuTW3BW71nk3AXd7lOFPEpgnmD5x5B5VU0wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCUqTPLam4CJ4i0BJS2mJncp7ZiwM4J2C1uthTRWerVV4FV4WnAPG/kJM7g56v7IDDiHRjxAxlV9VsQp/foytVK+pmIrnZe3Rsix1v0LLpXKTJB3QyYhSJHEymiV9h4WtdUOXqzhLNgJ0XF7YoNGnmK+R1sSNQGOiBaIj3HzhWR+u9YO+ICxbg0d6z5VbVRR3ChPPho3BQi0oEsITzU48NghjsWoDcI7qYMih4a/dQ/6i5U0V7w559LjPpO7laIWM34qwk4+vlIFaF3bs4KxtD6g2zPA8zB71QX3nkE94Mcn+6TO/CbvECFG8BntB3eYcygLPqxF3vGC9oETraMM08q"
-          ],
           "priority": [
             "100"
           ],
@@ -1766,15 +1837,6 @@
         "providerId": "rsa-generated",
         "subComponents": {},
         "config": {
-          "privateKey": [
-            "MIIEogIBAAKCAQEAqTrlOWzKJkOQRUnTaPftiItNo9bVxNrzrNlIpX5gU5WbqMRtwlx00DveOTaOXQgK9XL8skUqPK25zrAzCC9UIRiQ1U0bWWcNDlyXYEgQerz1Bbz+eIRH4dBkseaH1W1fSFSrNYc/tTHQIfT6KbT1F6kPup4C7jgI5uD0OVG81Y3zI6MITbXzB6+e9FEO2pQW9/aEaiA8KB/z2ubCKbz0yAw7XCyEEQ8/fjs+wfOSsoFbXYYbxfKPkfuqDeV7zzJj2frweiqVtUN19NdECJXrKjw5O0PwCwSKRFf+EqKJM/hVZqcsRcrIA3pRVLjThcSSVpxk8dLC/9/Av4YVqyNQ4wIDAQABAoIBABZB/HN2FIxofH7bJpF6x7oayvu5Pjp7AGuufw3ii5woDuYT7R+6y1O2sWldpzx4hKsjFDYE6iOQRzehGG/Y0bwx9Uf+BpKBVEfxnlNNMdBYLp3c7Vc/3A3I5prjaDWGV27gUU25W9livi4z1fygTqVtrfeXNWl240ItOidD0eNVu7X2LkqvR/00IC5zpLU0okUSAZe47lolqreQBEFcrSdEbDXyiQChYZz8gyiYOfnIoMy5EVhaG0AW32fCZC41d2OADUm9rncRc1f9AjSisbM8dT+n5fiaTo4TIzON1ZlYTj5VCf51O+GIJ9MUFCx4jbyH/0zQQJVMQFdZlNVCQ4kCgYEA2pSTF8V2bSDxVWK7yTYlWd7Vz6kH+oIbZITtCwjvGHiILJ1R0pdLYp6BHnvm+CckWmlfp1uOia3rwwBXgW3LTwwWP1nI+4CCDFDQBKvdiL4LfrFf1l79EafzQxhsyRX616y1vOu5WVJ3LlHm8XitlcMF8o6z8LMtqvVP7W9KWH0CgYEAxjODAf/hb0umI99rvMqYoW1OzMJyBB5hKDtphQiZ3wFKPPyRSZTwS8LTYFKKknc/qb7X7+TMemf71zbXzY5UJ6J/x3oBY7wUNmz8EJiT4jjEEEILIvP7nciLxuz+G9qJF1K/qKWyNKVPPv2swElHbiel0P7l1guRyutZPyWR7N8CgYBPaV8vabwm1asYPHDBH3zec8j2UxDlAFP3Zxu/wJUtLM08eEN74R+wSqnaa2V0jrP0bQglg2v7tUZMaFliWoNcyqViirosNXoKA2ov6EjqHzGJ6+NHvObwfTYyEDOlsuiZZtP4OSPzwbQvDe57mD5ohJwqjZHuRwq2a72II8C8+QKBgFMYPZCVCppyiND5Vl3sQllLToIh81MuuWT4o6CWnowUKl+vM+o5exUINT5o3JfTTumHjViR//hBqB/uakNPrJCBXDjxOavqqj63KmZ60WVCj1CRn8GjsJXSAmf/6/kZgeg5VQkLjs7rj3HFQKvNDRltneMlOo6mgxUj3mLPCYLZAoGAVSoJRCxxZG9cXrivqEr1YnVXCJxWZt7EQlWR+WY2x1N6nBllJuFdDWzLV/Tm604tj92EJdVqmfEShXptExPWfYFKddsSHpUOpE9aTjfGY/FRJj3sngnkBWJjXGYVNrWS6YG4NjhqgLs9t9Otkpq7wSRntbc7P2lwuj6BVegzqOA="
-          ],
-          "keyUse": [
-            "SIG"
-          ],
-          "certificate": [
-            "MIICmTCCAYECBgGhuLPDozANBgkqhkiG9w0BAQsFADAQMQ4wDAYDVQQDDAVlc2hvcDAeFw0yNjExMDgwMTA3MzFaFw0zNjExMDgwMTA5MTFaMBAxDjAMBgNVBAMMBWVzaG9wMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqTrlOWzKJkOQRUnTaPftiItNo9bVxNrzrNlIpX5gU5WbqMRtwlx00DveOTaOXQgK9XL8skUqPK25zrAzCC9UIRiQ1U0bWWcNDlyXYEgQerz1Bbz+eIRH4dBkseaH1W1fSFSrNYc/tTHQIfT6KbT1F6kPup4C7jgI5uD0OVG81Y3zI6MITbXzB6+e9FEO2pQW9/aEaiA8KB/z2ubCKbz0yAw7XCyEEQ8/fjs+wfOSsoFbXYYbxfKPkfuqDeV7zzJj2frweiqVtUN19NdECJXrKjw5O0PwCwSKRFf+EqKJM/hVZqcsRcrIA3pRVLjThcSSVpxk8dLC/9/Av4YVqyNQ4wIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCMT6J1VdtDhmixbBvhmdbSizr2pxnhkcuVN7yc47n/qEvH8T9ADw82Xlwc+gzxHe5eSLI+PSDDmJqlpojiDOGpjH2CTtnqRpargXlFeSE3BDSamqZQEUR1FCnjetiKhjwUgPDGgMjtPH+zsbF8kTahAqGGL8J9khcYbWBDoBBhh+yJo6CT63fRAd9nRyM15mbgE7WuBjuSsoJLNzZ1Vuk2cx2mO6ZVTHx7VTis/noceRQku70EanEc8HW8frXT/P8tdBs0qAO4p/qtyMWm6cuhhlAXIgE50nP+23kEXUjhtMThaJGhdxV5I0HpI44wQUwKEtffoqwF2Qw+Xsf3PJk+"
-          ],
           "priority": [
             "100"
           ]
@@ -2519,8 +2581,12 @@
     "cibaExpiresIn": "120",
     "cibaAuthRequestedUserHint": "login_hint",
     "oauth2DeviceCodeLifespan": "600",
+    "clientOfflineSessionMaxLifespan": "0",
     "oauth2DevicePollingInterval": "5",
+    "clientSessionIdleTimeout": "0",
     "parRequestUriLifespan": "60",
+    "clientSessionMaxLifespan": "0",
+    "clientOfflineSessionIdleTimeout": "0",
     "cibaInterval": "5",
     "realmReusableOtpCode": "false"
   },
