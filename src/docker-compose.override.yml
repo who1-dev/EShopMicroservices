@@ -73,6 +73,8 @@ services:
       - Authentication__Authority=http://keycloak:8080/realms/eshop
       - Authentication__Audience=eshop-api
       - Authentication__RequireHttpsMetadata=false
+      - OTEL_SERVICE_NAME=catalog-api
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire-dashboard:18889
     depends_on:
       - catalogdb
       - keycloak
@@ -99,6 +101,8 @@ services:
       - Authentication__Authority=http://keycloak:8080/realms/eshop
       - Authentication__Audience=eshop-api
       - Authentication__RequireHttpsMetadata=false
+      - OTEL_SERVICE_NAME=basket-api
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire-dashboard:18889
     depends_on:
       - basketdb
       - distributedcache
@@ -119,6 +123,8 @@ services:
       - ASPNETCORE_HTTP_PORTS=8080
       - ASPNETCORE_HTTPS_PORTS=8081
       - ConnectionStrings__Database=Data Source=discountdb
+      - OTEL_SERVICE_NAME=discount-grpc
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire-dashboard:18889
     ports:
       - "127.0.0.1:6002:8080"
       - "127.0.0.1:6062:8081"
@@ -139,6 +145,8 @@ services:
       - Authentication__Authority=http://keycloak:8080/realms/eshop
       - Authentication__Audience=eshop-api
       - Authentication__RequireHttpsMetadata=false
+      - OTEL_SERVICE_NAME=ordering-api
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire-dashboard:18889
     depends_on:
       orderdb:
         condition: service_healthy
@@ -164,6 +172,8 @@ services:
       - Bff__RequireHttpsMetadata=false
       - Bff__ClientSecret=${BFF_CLIENT_SECRET:?set BFF_CLIENT_SECRET in src/.env}
       - ConnectionStrings__Redis=distributedcache:6379
+      - OTEL_SERVICE_NAME=yarp-gateway
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire-dashboard:18889
     depends_on:
       - catalog.api
       - basket.api
@@ -176,6 +186,14 @@ services:
     volumes:
       - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
       - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+  aspire-dashboard:
+    container_name: aspire-dashboard
+    environment:
+      # Local only: no login screen. Never expose this dashboard beyond 127.0.0.1
+      - DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS=true
+    ports:
+      - "127.0.0.1:18888:18888"   # UI
+      - "127.0.0.1:4317:18889"    # OTLP/gRPC, only needed for apps run outside Docker (from Visual Studio)
   keycloak:
     container_name: keycloak
     command: start-dev --import-realm

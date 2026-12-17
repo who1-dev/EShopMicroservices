@@ -1,9 +1,13 @@
+using BuildingBlocks.Observability;
 using Ordering.API;
 using Ordering.Application;
 using Ordering.Infrastructure;
 using Ordering.Infrastructure.Data.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Traces, metrics and logs → OTLP (Aspire dashboard locally)
+builder.AddEshopObservability();
 
 // Add services to the container.
 builder.Services

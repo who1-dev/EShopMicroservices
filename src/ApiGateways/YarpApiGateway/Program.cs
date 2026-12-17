@@ -1,3 +1,4 @@
+using BuildingBlocks.Observability;
 using BuildingBlocks.Authentication;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.DataProtection;
@@ -7,6 +8,9 @@ using Yarp.ReverseProxy.Transforms;
 using YarpApiGateway.Bff;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Traces, metrics and logs → OTLP (Aspire dashboard locally)
+builder.AddEshopObservability();
 
 // B3/B4: cookie session + Keycloak login + token refresh
 builder.Services.AddBffAuthentication(builder.Configuration);

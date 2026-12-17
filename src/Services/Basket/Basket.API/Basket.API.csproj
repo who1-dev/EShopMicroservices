@@ -38,4 +38,8 @@
       <Link>Protos\discount.proto</Link>
     </Protobuf>
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Observability\BuildingBlocks.Observability.csproj" />
+  </ItemGroup>
+
 </Project>

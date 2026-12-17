@@ -38,6 +38,8 @@ services:
     build:
       context: .
       dockerfile: ApiGateways/YarpApiGateway/Dockerfile
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:9.5
   keycloak:
     image: quay.io/keycloak/keycloak:26.0   
     # IMPORTANT: Ensure there is NO 'build' section here.
