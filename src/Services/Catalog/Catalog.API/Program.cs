@@ -1,7 +1,11 @@
+using BuildingBlocks.Observability;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Traces, metrics and logs → OTLP (Aspire dashboard locally)
+builder.AddEshopObservability();
 
 var assembly = typeof(Program).Assembly;
 

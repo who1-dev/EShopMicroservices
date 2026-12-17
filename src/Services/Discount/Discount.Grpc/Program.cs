@@ -1,8 +1,12 @@
+using BuildingBlocks.Observability;
 using Discount.Grpc.Data;
 using Discount.Grpc.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Traces, metrics and logs → OTLP (Aspire dashboard locally)
+builder.AddEshopObservability();
 
 // Add services to the container.
 builder.Services.AddGrpc();

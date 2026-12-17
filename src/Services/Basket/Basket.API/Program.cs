@@ -1,9 +1,13 @@
+using BuildingBlocks.Observability;
 using Discount.Grpc;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using BuildingBlocks.Messaging.MassTransit;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Traces, metrics and logs → OTLP (Aspire dashboard locally)
+builder.AddEshopObservability();
 
 // Add services to the container.
 
