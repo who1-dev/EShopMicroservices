@@ -11,13 +11,18 @@ var builder = WebApplication.CreateBuilder(args);
 // B3/B4: cookie session + Keycloak login + token refresh
 builder.Services.AddBffAuthentication(builder.Configuration);
 
-// B8: store the cookie encryption keys in Redis, so a gateway restart
+// Store the cookie encryption keys in Redis, so a gateway restart
 // (or a second gateway instance) can still read existing session cookies
-builder.Services.AddDataProtection()
-    .SetApplicationName("eshop-gateway")
-    .PersistKeysToStackExchangeRedis(
+var dataProtection = builder.Services.AddDataProtection()
+    .SetApplicationName("eshop-gateway");
+
+// Integration tests run without Redis: they use the default key storage instead
+if (!builder.Environment.IsEnvironment("Testing"))
+{
+    dataProtection.PersistKeysToStackExchangeRedis(
         ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("Redis")!),
         "eshop-gateway-dataprotection-keys");
+}
 
 // B6: attach the user's access token to every proxied call
 builder.Services.AddReverseProxy()
@@ -85,3 +90,6 @@ app.MapBffEndpoints();
 app.MapReverseProxy();
 
 app.Run();
+
+// Lets the integration tests (WebApplicationFactory<Program>) see this class
+public partial class Program { }

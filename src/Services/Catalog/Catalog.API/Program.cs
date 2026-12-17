@@ -46,3 +46,6 @@ app.UseHealthChecks("/health",
 
 
 app.Run();
+
+// Lets the integration tests (WebApplicationFactory<Program>) see this class
+public partial class Program { }
