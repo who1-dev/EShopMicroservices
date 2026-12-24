@@ -179,6 +179,10 @@ pipeline logs only the command type, and the OIDC `code` is redacted.
 
 The dashboard runs without a login screen, so it is bound to `127.0.0.1` and is for local use only.
 
+![One checkout traced across gateway, Basket, Catalog, Discount, RabbitMQ and Ordering](docs/images/observability/03-trace-checkout.png)
+
+Full walkthrough with screenshots: [docs/observability.md](docs/observability.md).
+
 ## Tests
 
 Integration tests start the real gateway and Catalog pipelines in memory with
